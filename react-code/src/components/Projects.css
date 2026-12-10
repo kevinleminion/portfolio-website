@@ -81,9 +81,8 @@
 .project-details{
     min-height: 400px; /* allow room for the project content */
     padding: 1.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 8px;
-    background-color: #1a1f2e;
+    background: transparent;
+    border: none;
     font-family: 'Nuber Next', sans-serif;
 }
 
@@ -123,7 +122,15 @@
   flex-shrink: 0; /* stop the icon from getting squished if the link text wraps */
 }
 
-.project-screenshot{
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+/* settings for the project screenshot, basically make sure that it fits the container */
+.proj-ss{
     
 }   
 
@@ -150,7 +157,7 @@
     width: fit-content;
     height: auto;
     padding: 0.5rem 0;
-    font-size: 1rem;
+    font-size: clamp(1rem, 1.2cqw 1.5rem); /* set a minimum, preferred, and maximum size */
     cursor: pointer;
     color: inherit;
     font-family: 'LEMONMILK-MediumItalic', sans-serif;

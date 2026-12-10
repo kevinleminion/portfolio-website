@@ -78,31 +78,45 @@ const Projects = () => {
             </div>
             {/*Intro section*/}
 
+            <div className = "projects-layout">
+                <div className = "project-list">
+                    <Button label = "Software Engineering Team Project" onClick={() => setActivePopup("seng-300")} onMouseEnter = {() => setActivePopup("seng-300")}/>
+                    <div className = "separator-line">
+                        <CreateStar className = "fp-star"></CreateStar>
+                        <hr className = "gradient-line"/>
+                    </div>
+                    <Button label = "This Website" onClick={() => setActivePopup("portfolio-site")} onMouseEnter = {() => setActivePopup("portfolio-site")}/>
+                    <div className = "separator-line">
+                        <CreateStar className = "fp-star"></CreateStar>
+                        <hr className = "gradient-line"/>
+                    </div>
+                    <Button label = "Game Save Synchronization Tool" onClick={() => setActivePopup("sync-tool")} onMouseEnter = {() => setActivePopup("sync-tool")}/>
+                    <div className = "separator-line">
+                        <CreateStar className = "fp-star"></CreateStar>
+                        <hr className = "gradient-line"/>
+                    </div>
+                    <Button label = "UofC Event Tracker" onClick={() => setActivePopup("event-tracker")} onMouseEnter = {() => setActivePopup("event-tracker")}/>
+                    <div className = "separator-line">
+                        <CreateStar className = "fp-star"></CreateStar>
+                        <hr className = "gradient-line"/>
+                    </div>
+                </div>
+                {/*Creating all the buttons, using the template function up above*/}
 
-            <div className = "button-container">
-                <Button label = "Software Engineering Team Project" onClick={() => setActivePopup("seng-300")} onMouseEnter = {() => setActivePopup("seng-300")}/>
-                <div className = "separator-line">
-                    <CreateStar className = "fp-star"></CreateStar>
-                    <hr className = "gradient-line"/>
-                </div>
-                <Button label = "This Website" onClick={() => setActivePopup("portfolio-site")} onMouseEnter = {() => setActivePopup("portfolio-site")}/>
-                <div className = "separator-line">
-                    <CreateStar className = "fp-star"></CreateStar>
-                    <hr className = "gradient-line"/>
-                </div>
-                <Button label = "Game Save Synchronization Tool" onClick={() => setActivePopup("sync-tool")} onMouseEnter = {() => setActivePopup("sync-tool")}/>
-                <div className = "separator-line">
-                    <CreateStar className = "fp-star"></CreateStar>
-                    <hr className = "gradient-line"/>
-                </div>
-                <Button label = "UofC Event Tracker" onClick={() => setActivePopup("event-tracker")} onMouseEnter = {() => setActivePopup("event-tracker")}/>
-                <div className = "separator-line">
-                    <CreateStar className = "fp-star"></CreateStar>
-                    <hr className = "gradient-line"/>
-                </div>
+                {/* right box for the selected project's details */}
+                {activePopup == "seng-300" && (
+                    <div className = "project-details">
+                        <h2>Introduction to Software Engineering Group Project</h2> {/*title*/}
+                        <h3>Java &middot; JavaFX &middot; Git </h3> {/*project tags*/}
+                        <div className = "project-grid"> {/*inner grid, contain description and photo*/}
+                            <p>Project information goes here.</p>
+                            <img className = "proj-ss"/>
+                        </div>
+                        <ul></ul> {/*underline, customize later*/}
+                        <GithubLink url = "https://github.com/kevinleminion/SENG-300-Project"/>
+                    </div>
+                )}
             </div>
-            {/*Creating all the buttons, using the template function up above*/}
-
 
 
             {/*----------------------------- INDIVIDUAL POPUPS ---------------------------------------*/}
@@ -132,8 +146,6 @@ const Projects = () => {
                             </ul>
                             <GithubLink url = "https://github.com/kevinleminion/SENG-300-Project"/>
                         </div>
-
-                        <button className = "close-button" onClick = {() => {console.log("clicked"); setActivePopup(null);}}>X</button>
                     </div>
                 </div>
             )}
