@@ -70,19 +70,19 @@ const Projects = () => {
                 <h1 className = "project-header">Projects</h1>
                 <hr className = "gradient-line"></hr>
                 <p className = "intro-text">
-                    Admittedly not much here on behalf of my lack of experience, though I will make an attempt to update this section as time goes on.
-                    My primary objective with these projects is to gain a wider variety of skills; there will of course come a demand
-                    for specialization, however far down the line that is.
+                    A list of projects that I have either contributed or directly made both as 
+                    projects for academic courses and as personal projects. My goal in creating these
+                    were to improve my proficiency as a programmer, as well as widen my toolset. 
                 </p>
             </div>
             {/*Intro section*/}
 
 
             <div className = "button-container">
-                <Button label = "SENG 300" onClick={() => setActivePopup("seng-300")}/>
-                <Button label = "Portfolio Site" onClick={() => setActivePopup("portfolio-site")}/>
-                <Button label = "Cloud To-Do App" onClick={() => setActivePopup("cloud-project")}/>
-                <Button label = "Undecided Project" onClick={() => setActivePopup("undecided-project")}/>
+                <Button label = "Software Engineering Team Project" onClick={() => setActivePopup("seng-300")}/>
+                <Button label = "This Website" onClick={() => setActivePopup("portfolio-site")}/>
+                <Button label = "Game Save Synchronization Tool" onClick={() => setActivePopup("cloud-project")}/>
+                <Button label = "UofC Event Tracker" onClick={() => setActivePopup("undecided-project")}/>
             </div>
             {/*Creating all the buttons, using the template function up above*/}
 
