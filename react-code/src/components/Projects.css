@@ -68,8 +68,23 @@
 }
 
 /*----------------------------------------- PROJECT DESCRIPTION -------------------------------------------- */
-.project-descriptor{
+.projects-layout{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* left box and right box */
+    gap: 1.5rem;
+    width: 100%;
+    padding-inline: 1.5rem;
+    padding-bottom: 2rem;
+}
 
+.project-list,
+.project-details{
+    min-height: 400px; /* allow room for the project content */
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background-color: #1a1f2e;
+    font-family: 'Nuber Next', sans-serif;
 }
 
 .main-skills{
@@ -110,45 +125,42 @@
 
 .project-screenshot{
     
-}
+}   
 
 /*----------------------------- BUTTON STUFF ---------------------------------- */
 
 .button-container{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* two columns, evenly sized */
-    grid-template-rows: repeat(2, 1fr); /* ditto for rows */
+    display: flex;
+    flex-direction: column;
 
-    gap: 7rem;
+    gap: 0.5rem;
     margin-top: 15vh; /* margin from the top section */
 }
 
-.generic-button{
-    min-height: 150px; /* allow room for expansion */
-    min-width: 300px; 
-    padding: 1.5rem 1.25rem; /* gaps from border to text */
+/*.button-container .separator-line{
+    display:flex;
+    flex-direction:column;
+    flex-wrap: nowrap;
+    margin-block: 1rem;
+}*/
 
-    font-size: 1.125rem; /* basic font settings */
-    font-weight: 600;
-    text-align: center; 
-    color:white;
-
-    /* simple border */
-    border-radius: 12px;
-    border: 1px solid #2a2a35;
-    background: linear-gradient(135deg, #256625 0%, #12a512 100%);;
-    
-    /* thank you gemini for this section */
+.generic-button {
+    background: transparent;
+    border: none;
+    width: fit-content;
+    height: auto;
+    padding: 0.5rem 0;
+    font-size: 1rem;
     cursor: pointer;
-    touch-action: manipulation; /* Removes tap delay on mobile devices */
-
-    transition: transform 0.2s ease, box-shadow 0.2s ease; /* very simple transition */
-    /* grow, add a shadow, and change color */
+    color: inherit;
+    font-family: 'LEMONMILK-MediumItalic', sans-serif;
 }
 
 .generic-button:hover{
-    transform: scale(1.1);
-    box-shadow: 0 8px 20px #256625
+    border: none;
+    background: transparent;
+    scale: 1.1;
+    text-shadow: 0 8px 20px gray;
 }
 
 .close-button{
@@ -188,7 +200,7 @@
     flex-direction: row; /* so the star and the line are next to each other */
     flex-wrap:nowrap;
 
-    margin-top: 0.5rem;
+    margin-top: 0.2rem;
 }
 
 /* only the gradient line that is nested in separator line */
@@ -196,40 +208,6 @@
     background: linear-gradient(90deg, #1a1f2e 15%, #12a512 100%);
     width: 100%; /* don't need it to be shrunken */
     flex-shrink: 0; /* stop flexbox from shrinking it */
-}
-
-.close-button{
-    color: white;
-}
-
-/* overwriting default HTML dialog settings */
-dialog{
-    width: min(900px, 90vw);
-    height: min(600px, 85vh);
-
-    max-width: 90vw; /* dimension settings */
-    max-height: 85vh;
-
-    overflow-y: auto; /* any overflow goes onto the next line */
-
-    border: none;
-    padding: 2rem;
-    position: fixed;
-
-    top: 50%;
-    left: 50%; /* account for left and top edges being the origin */
-    transform: translate(-50%, -50%);
-
-    background: #1a1f2e; 
-    border-radius: 15px;
-    color: white; /* simply text color */
-
-    animation: fadeUp 0.3s ease forwards; /* easy entrance animation */
-}
-
-/* transluscent background */
-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.6);
 }
 
 @media (max-width: 768px){

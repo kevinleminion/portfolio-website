@@ -28,9 +28,9 @@ const Projects = () => {
     }
 
     /* makes a button with a specific name and click functionality */
-    function Button({label, onClick}) {
+    function Button({label, onClick, onMouseEnter}) {
         return (
-            <button className="generic-button" onClick={onClick}> 
+            <button className="generic-button" onClick={onClick} onMouseEnter={onMouseEnter}> 
             {label}
             </button>
         );
@@ -43,8 +43,8 @@ const Projects = () => {
     const popupRefs = {
         "seng-300": useRef(null),
         "portfolio-site": useRef(null),
-        "cloud-project": useRef(null),
-        "undecided-project": useRef(null)
+        "sync-tool": useRef(null),
+        "event-tracker": useRef(null)
     }
 
     /* function to determine which popup should be shown */
@@ -72,17 +72,34 @@ const Projects = () => {
                 <p className = "intro-text">
                     A list of projects that I have either contributed or directly made both as 
                     projects for academic courses and as personal projects. My goal in creating these
-                    were to improve my proficiency as a programmer, as well as widen my toolset. 
+                    were to improve my proficiency as a programmer, while also expanding my toolset to better prepare
+                    myself for a career in this everchanging world. 
                 </p>
             </div>
             {/*Intro section*/}
 
 
             <div className = "button-container">
-                <Button label = "Software Engineering Team Project" onClick={() => setActivePopup("seng-300")}/>
-                <Button label = "This Website" onClick={() => setActivePopup("portfolio-site")}/>
-                <Button label = "Game Save Synchronization Tool" onClick={() => setActivePopup("cloud-project")}/>
-                <Button label = "UofC Event Tracker" onClick={() => setActivePopup("undecided-project")}/>
+                <Button label = "Software Engineering Team Project" onClick={() => setActivePopup("seng-300")} onMouseEnter = {() => setActivePopup("seng-300")}/>
+                <div className = "separator-line">
+                    <CreateStar className = "fp-star"></CreateStar>
+                    <hr className = "gradient-line"/>
+                </div>
+                <Button label = "This Website" onClick={() => setActivePopup("portfolio-site")} onMouseEnter = {() => setActivePopup("portfolio-site")}/>
+                <div className = "separator-line">
+                    <CreateStar className = "fp-star"></CreateStar>
+                    <hr className = "gradient-line"/>
+                </div>
+                <Button label = "Game Save Synchronization Tool" onClick={() => setActivePopup("sync-tool")} onMouseEnter = {() => setActivePopup("sync-tool")}/>
+                <div className = "separator-line">
+                    <CreateStar className = "fp-star"></CreateStar>
+                    <hr className = "gradient-line"/>
+                </div>
+                <Button label = "UofC Event Tracker" onClick={() => setActivePopup("event-tracker")} onMouseEnter = {() => setActivePopup("event-tracker")}/>
+                <div className = "separator-line">
+                    <CreateStar className = "fp-star"></CreateStar>
+                    <hr className = "gradient-line"/>
+                </div>
             </div>
             {/*Creating all the buttons, using the template function up above*/}
 
@@ -90,14 +107,11 @@ const Projects = () => {
 
             {/*----------------------------- INDIVIDUAL POPUPS ---------------------------------------*/}
             {activePopup === "seng-300" && (
-                <dialog ref = {popupRefs["seng-300"]} className = "seng-300">  
+                <div ref = {popupRefs["seng-300"]}>  
                     <div className = "pop-container">
                         <span className = "individual-header">SENG300 Course Project</span>
 
-                        <div className = "separator-line">
-                            <CreateStar className = "fp-star"></CreateStar>
-                            <hr className = "gradient-line"/>
-                        </div>
+                        
 
                         <div className = "project-screenshot">
                             <img></img>
@@ -121,7 +135,7 @@ const Projects = () => {
 
                         <button className = "close-button" onClick = {() => {console.log("clicked"); setActivePopup(null);}}>X</button>
                     </div>
-                </dialog>
+                </div>
             )}
             
             {activePopup === "portfolio-site" && (
