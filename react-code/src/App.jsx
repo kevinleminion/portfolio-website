@@ -8,6 +8,7 @@ import About from "./components/About";
 import Dropdown from "./components/Dropdown";
 import Projects from "./components/Projects";
 import Loading from "./components/Loading"
+import Contacts from "./components/Contacts"
 
 
 function App() {
@@ -38,6 +39,8 @@ function App() {
         <div id="about"> <About /> </div>
 
         <div id ="projects"> <Projects/> </div>
+
+        <div id = "contact"> <Contacts/></div>
       </div>
     </div>
   );

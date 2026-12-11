@@ -8,6 +8,10 @@ import metalGear from '../assets/covers/metal-gear-solid-2.jpg';
 import personaFour from '../assets/covers/persona-4.png';
 import residentEvil from '../assets/covers/resident-evil-4.png'; /* needed imports */
 import jackpotImg from '../assets/jackpot.jpg';
+import event_tracker from '../assets/project_screenshots/event_tracker.png';
+import portfolio_site from '../assets/project_screenshots/portfolio_site.png';
+import save_tool from '../assets/project_screenshots/save_tool.png';
+import seng_project from '../assets/project_screenshots/seng_project.png';
 
 // asset list, fair bit here, though stripping it down to primary/first seen things
 const neededAssets = [
@@ -17,6 +21,10 @@ const neededAssets = [
     {type: 'image', src: personaFour},
     {type: 'image', src: metalGear},
     {type: 'image', src: jackpotImg},
+    {type: 'image', src: event_tracker},
+    {type: 'image', src: portfolio_site},
+    {type: 'image', src: save_tool},
+    {type: 'image', src: seng_project},
     {type: 'font', family: 'FOT-Skip'},
     {type: 'font', family: 'Hiragino Mincho'},
     {type: 'font', family: 'LEMON-MILK-MEDIUM'},

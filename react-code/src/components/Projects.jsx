@@ -1,5 +1,22 @@
 import React, {useRef, useEffect, useState} from "react";
 import './Projects.css';
+import event_tracker from '../assets/project_screenshots/event_tracker.png';
+import portfolio_site from '../assets/project_screenshots/portfolio_site.png';
+import save_tool from '../assets/project_screenshots/save_tool.png';
+import seng_project from '../assets/project_screenshots/seng_project.png';
+
+    // makes a four pointed star
+function CreateStar({className}) {
+    return (
+        <svg 
+        className={className} 
+        viewBox="0 0 24 24" 
+        fill="currentColor"
+        >
+        <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z" />
+        </svg>
+    );
+}
 
 const Projects = () => {
     // simply returns a github url
@@ -11,19 +28,6 @@ const Projects = () => {
         </svg>
         View on GitHub
         </a>
-    );
-    }
-
-    // makes a four pointed star
-    function CreateStar({className}) {
-    return (
-        <svg 
-        className={className} 
-        viewBox="0 0 24 24" 
-        fill="currentColor"
-        >
-        <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z" />
-        </svg>
     );
     }
 
@@ -112,7 +116,7 @@ const Projects = () => {
                             <p>In a large Agile team, I helped build a multithreaded Java server with SQL database persistence. 
                                 I implemented symmetric payload encryption for client-server 
                                 communication and wrote JUnit tests to catch regressions across iterations.</p>
-                            <img className = "proj-ss"/>
+                            <img src ={seng_project} className = "proj-ss"/>
                         </div>
                         <hr></hr> {/*simple line, customize later if needed*/}
                         <GithubLink url = "https://github.com/kevinleminion/SENG-300-Project"/>
@@ -125,7 +129,7 @@ const Projects = () => {
                         <div className = "project-grid"> {/*inner grid, contain description and photo*/}
                             <p>I designed and built this portfolio in React and deployed it on Microsoft Azure, with my jordantran.dev domain 
                                 managed through Cloudflare. It's where I share a little about myself, my projects, and my experience.</p>
-                            <img className = "proj-ss"/>
+                            <img src={portfolio_site} className = "proj-ss"/>
                         </div>
                         <hr></hr> {/*simple line, customize later if needed*/}
                         <GithubLink url = "https://github.com/kevinleminion/portfolio-website"/>
@@ -138,7 +142,7 @@ const Projects = () => {
                         <div className = "project-grid"> {/*inner grid, contain description and photo*/}
                             <p>I automated syncing my emulator saves across devices, using a JSON config to map each emulator's local save folders to Azure cloud paths. 
                                 It builds a manifest of SHA-256 hashes and timestamps to detect which files have changed before syncing.</p>
-                            <img className = "proj-ss"/>
+                            <img src={save_tool} className = "proj-ss"/>
                         </div>
                         <hr></hr> {/*simple line, customize later if needed*/}
                         <GithubLink url = "https://github.com/kevinleminion/gamedata-sync"/>
@@ -151,7 +155,7 @@ const Projects = () => {
                         <div className = "project-grid"> {/*inner grid, contain description and photo*/}
                             <p>I built this with two teammates for my database course, leading the React frontend and contributing to the Spring backend on an Oracle XE 
                                 database. Users can register an account, create events, book spots, and filter events to find what interests them.</p>
-                            <img className = "proj-ss"/>
+                            <img src={event_tracker} className = "proj-ss"/>
                         </div>
                         <hr></hr> {/*simple line, customize later if needed*/}
                         <GithubLink url = "https://github.com/kevinleminion/portfolio-website"/>
