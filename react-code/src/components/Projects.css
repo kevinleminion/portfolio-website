@@ -68,27 +68,6 @@
 }
 
 /*----------------------------------------- PROJECT DESCRIPTION -------------------------------------------- */
-.projects-layout{
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* left box and right box */
-    gap: 1.5rem;
-    width: 100%;
-    padding-inline: 1.5rem;
-    padding-bottom: 2rem;
-}
-
-.project-list,
-.project-details{
-    min-height: 400px; /* allow room for the project content */
-    padding: 1.5rem;
-    font-family: 'Nuber Next', sans-serif;
-    border: 1px solid gray;
-    border-radius: 2rem;
-}
-
-.main-skills{
-    margin-top: 1rem;
-}
 
 .github-link {
   display: inline-flex;
@@ -122,6 +101,34 @@
   flex-shrink: 0; /* stop the icon from getting squished if the link text wraps */
 }
 
+.projects-layout{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* left box and right box */
+    gap: 1.5rem;
+    width: 100%;
+    padding-inline: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+/* same as below except without a border */
+.project-list{
+    min-height: 400px; /* allow room for the project content */
+    padding: 1.5rem;
+    font-family: 'Nuber Next', sans-serif;
+}
+
+.project-details{
+    min-height: 400px; /* allow room for the project content */
+    padding: 1.5rem;
+    font-family: 'Nuber Next', sans-serif;
+    border: 1px solid gray;
+    border-radius: 2rem;
+}
+
+.main-skills{
+    margin-top: 1rem;
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -133,8 +140,9 @@
 
 /* settings for the project screenshot, basically make sure that it fits the container */
 .proj-ss{
-    width: auto;
-    height: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9 ;
+    object-fit: contain; /* Force a consistent aspect ratio, and force the object to fit into the container */
 }   
 
 /*----------------------------- BUTTON STUFF ---------------------------------- */
@@ -160,7 +168,7 @@
     width: fit-content;
     height: auto;
     padding: 0.5rem 0;
-    font-size: clamp(1rem, 1.2cqw 1.5rem); /* set a minimum, preferred, and maximum size */
+    font-size: 1.2rem;
     cursor: pointer;
     color: inherit;
     font-family: 'LEMONMILK-MediumItalic', sans-serif;

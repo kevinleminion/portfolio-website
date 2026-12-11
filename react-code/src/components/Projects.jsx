@@ -118,99 +118,46 @@ const Projects = () => {
                         <GithubLink url = "https://github.com/kevinleminion/SENG-300-Project"/>
                     </div>
                 )}
+                {activePopup == "portfolio-site" && (
+                    <div className = "project-details">
+                        <h2>This Website</h2> {/*title*/}
+                        <h3>React &middot; JavaScript &middot; Microsoft Azure &middot; Cloudflare</h3> {/*project tags*/}
+                        <div className = "project-grid"> {/*inner grid, contain description and photo*/}
+                            <p>I designed and built this portfolio in React and deployed it on Microsoft Azure, with my jordantran.dev domain 
+                                managed through Cloudflare. It's where I share a little about myself, my projects, and my experience.</p>
+                            <img className = "proj-ss"/>
+                        </div>
+                        <hr></hr> {/*simple line, customize later if needed*/}
+                        <GithubLink url = "https://github.com/kevinleminion/portfolio-website"/>
+                    </div>
+                )}
+                {activePopup == "sync-tool" && (
+                    <div className = "project-details">
+                        <h2>Synchronization Tool</h2> {/*title*/}
+                        <h3>Python &middot; Microsoft Azure &middot; SHA-256</h3> {/*project tags*/}
+                        <div className = "project-grid"> {/*inner grid, contain description and photo*/}
+                            <p>I automated syncing my emulator saves across devices, using a JSON config to map each emulator's local save folders to Azure cloud paths. 
+                                It builds a manifest of SHA-256 hashes and timestamps to detect which files have changed before syncing.</p>
+                            <img className = "proj-ss"/>
+                        </div>
+                        <hr></hr> {/*simple line, customize later if needed*/}
+                        <GithubLink url = "https://github.com/kevinleminion/gamedata-sync"/>
+                    </div>
+                )}
+                {activePopup == "event-tracker" && (
+                    <div className = "project-details">
+                        <h2>CPSC 471 Event Tracker</h2> {/*title*/}
+                        <h3>React &middot; Spring &middot; Oracle XE &middot; REST</h3> {/*project tags*/}
+                        <div className = "project-grid"> {/*inner grid, contain description and photo*/}
+                            <p>I built this with two teammates for my database course, leading the React frontend and contributing to the Spring backend on an Oracle XE 
+                                database. Users can register an account, create events, book spots, and filter events to find what interests them.</p>
+                            <img className = "proj-ss"/>
+                        </div>
+                        <hr></hr> {/*simple line, customize later if needed*/}
+                        <GithubLink url = "https://github.com/kevinleminion/portfolio-website"/>
+                    </div>
+                )}
             </div>
-
-
-            {/*----------------------------- INDIVIDUAL POPUPS ---------------------------------------*/}
-            
-            {activePopup === "portfolio-site" && (
-                <dialog ref = {popupRefs["portfolio-site"]} className = "portfolio-site">
-                    <div className = "pop-container">
-                        <span className = "individual-header">This Website!</span>
-
-                        <div className = "separator-line">
-                            <CreateStar className = "fp-star"></CreateStar>
-                            <hr className = "gradient-line"/>
-                        </div>
-
-                        <div className = "project-screenshot">
-                            <img></img>
-                        </div>
-
-                        <div className = "project-descriptor">
-                            <p className = "quick-rundown">
-                                Website made as a placeholder while I figured out what I truly wanted to make, while also expanding
-                                on CSS and HTML knowledge from much earlier in my life.
-                            </p>
-                            <ul className = "main-skills">
-                                
-                            </ul>
-                            <a className = "github-link">GitHub Link</a>
-                        </div>
-
-                        <button className = "close-button" onClick = {() => setActivePopup(null)}>X</button>
-                    </div>
-                </dialog>
-            )}
-
-            {activePopup === "cloud-project" && (
-                <dialog ref = {popupRefs["cloud-project"]} className = "cloud-project">
-                    <div className = "pop-container">
-                        <span className = "individual-header">Cloud D2L App</span>
-
-                        <div className = "separator-line">
-                            <CreateStar className = "fp-star"></CreateStar>
-                            <hr className = "gradient-line"/>
-                        </div>
-
-                        <div className = "project-screenshot">
-                            <img></img>
-                        </div>
-
-                        <div className = "project-descriptor">
-                            <p className = "quick-rundown">
-
-                            </p>
-                            <ul className = "main-skills">
-                                
-                            </ul>
-                            <a className = "github-link">GitHub Link</a>
-                        </div>
-
-                        <button className = "close-button" onClick = {() => setActivePopup(null)}>X</button>
-                    </div>
-                </dialog>
-            )}
-
-            {activePopup === "undecided-project" && (
-                <dialog ref={popupRefs["undecided-project"]} className="undecided-project">
-                    <div className = "pop-container">
-                        <span className="individual-header">Undecided Project</span>
-
-                        <div className="separator-line">
-                            <CreateStar className="fp-star"/>
-                            <hr className="gradient-line"/>
-                        </div>
-
-                        <div className = "project-screenshot">
-                            <img></img>
-                        </div>
-
-                        <div className="project-descriptor">
-                            <p className="quick-rundown">
-
-                            </p>
-                            <ul className="main-skills">
-
-                            </ul>
-                            <a className = "github-link">GitHub Link</a>
-                        </div>
-
-                        <button className="close-button" onClick={() => setActivePopup(null)}>X</button>
-                        {/* button should be separate but it doesn't really matter here */}
-                    </div>
-                </dialog>
-            )}
         </div>
     )
 }
