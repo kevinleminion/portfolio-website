@@ -1,3 +1,15 @@
+
+    
+  
+/* grid for the dropdown and the game details */
+.section-wrapper{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin: clamp(1rem, 2vw, 2rem);
+}
+
 /* class for recreating a dropdown menu */
 @keyframes fadeIn {
   from {
@@ -11,20 +23,21 @@
 }
 
 .game-container{
-    margin-top: 3rem;
     border-radius: 15px;
     background: #382B46;
     box-shadow: 7px 7px 3px rgba(56, 43, 70, 0.4);
-    position: absolute;
-
-    margin-inline: 3rem;
-    width: 400px;
-    max-height: 50px;
-    transition: max-height 0.3s ease;
+    min-width: 0;
+    padding: 0.5rem;
     overflow: hidden;
 }
 
-.game-container:hover{
+/* collapse the list rather than the heading, which can wrap on smaller screens */
+.game-container h2{
+    font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+}
+
+.game-container:hover .game-list,
+.game-container:focus-within .game-list{
     max-height: 500px;
 }
 
@@ -32,8 +45,10 @@
     list-style: none;
     font-style: italic;
     font-family: 'Barlow Regular';
-    font-size: 1.5rem;
-    margin-top: 5px;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
 }
 
 .game-list li{
@@ -49,18 +64,13 @@
 .game-list li:nth-child(5) { animation-delay: 0.25s; }
 
 .game-list li:hover{
-    scale: 1.15;
+    scale: 1.05;
     color: #FFFFFF;
     text-shadow: 0 0 6px #FFFFFF;
 }
 
 .game-details{
-    position: absolute;
-    margin-top: 3rem;
-    left: 30%;
-
-    width: 1000px;
-    height: 30vh;
+    min-width: 0; /* allow the panel to shrink with its grid column */
 
     border-radius: 15px;
     background: #382B46;
@@ -82,105 +92,18 @@
 .game-page{
     animation: fadeIn 0.25s ease-out forwards;
     display: grid;
-    grid-template-columns: 2fr 5fr;
-    grid-template-rows: 1fr;
-
-    gap: 20px;
-    height: 100%;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 1rem;
+    padding: 1rem;
+    align-items: start;
 }
 
-.game-image{
-    max-width: 100%;
-    max-height: 100%;
-
-    object-fit: contain;
-    display:block;
-
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.image-wrapper {
+.game-image {
     width: 100%;
-    height: calc(100% - 2rem);
-    margin-block: 1rem;
-    margin-inline: 4rem;
+    max-width: 130px;
+    height: 170px;
+    object-fit: contain;
 
-    overflow: hidden;
-    background: #382B46;
-    display: flex;
-    justify-content: start;
-}
-
-.text-wrapper{
-    display:flex;
-    flex-direction: column;
-
-    gap: 20px;
-    margin: 1rem;
-}
-
-.game-rating{
-    font-size:large;
-    color: #9A9A84;
-    font-family: 'Hiragino Mincho';
-}
-
-/* ============================= MOBILE ============================= */
-@media (max-width: 768px) {
-    .game-container {
-        width: 90vw;
-        margin-inline: auto;
-        position: relative; /* no longer floats over content */
-        left: auto;
-    }
-
-    .game-details {
-        position: static;
-        width: 90vw;
-        height: auto;
-        max-height: none;
-        margin: 1.5rem auto 0;
-
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-
-        display: none; /* toggled below via .visible */
-        transition: none;
-    }
-
-    .game-details.visible {
-        display: block;
-    }
-
-    .game-page {
-        grid-template-columns: 1fr; /* stack image above text */
-        grid-template-rows: auto auto;
-    }
-
-    .image-wrapper {
-        margin-inline: 0;
-        width: 100%;
-        height: 200px;
-        display: flex;
-        justify-content: center;
-        align-items: center; /* Ensures image centers vertically */
-        overflow: hidden;
-    }
-
-    .text-wrapper {
-        margin: 0.5rem 1rem 1rem;
-    }
-
-    .game-list {
-        font-size: 1.2rem;
-    }
-
-    .game-image {
-        width: 100%;
-        height: 100%;
-        object-fit: contain; /* Preserves aspect ratio inside 200px box */
-        display: block;
-    }
+    display: block;
+    border-radius: 8px;
 }

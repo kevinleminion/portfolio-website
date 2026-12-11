@@ -1,3 +1,6 @@
+
+    
+  
 /* setting up the container for the about page itself */
 .about-container{
     display: flex;
@@ -16,13 +19,13 @@
     color: #256625; 
     text-shadow:4px 4px #1F331F;
 
-    margin: 5rem; /* align text to middle of page */  
+    margin: clamp(1.5rem, 4vw, 5rem); /* align text to middle of page */  
 }
 
 .quick-summary{
-    margin-inline: 2rem; /* margin on left and right sides */
-    margin-bottom: 4rem; /* space out from second "paragraph" */
-    max-width: 100vw; 
+    margin-inline: clamp(1rem, 2vw, 2rem); /* margin on left and right sides */
+    margin-bottom: clamp(1rem, 3vw, 4rem); /* space out from second "paragraph" */
+    max-width: 100%; 
     
 }
 
@@ -32,15 +35,28 @@
     flex-wrap: nowrap; /* nowrap allows both elements onto one line */
 
     justify-content: space-between;
-    padding: 2rem; /* space away from edge of screen */
+    padding: clamp(1rem, 2vw, 2rem); /* space away from edge of screen */
 
-    margin-inline: 2rem; /* space away from each other */
+    margin-inline: clamp(1rem, 2vw, 2rem); /* space away from each other */
 }
 
 .about-content h2{
     flex: 1; /* allows the h2 to grow/shrink to fit all available space */
+    min-width: 0;
 }
 
+
+/* scale the text with the viewport without making it too small */
+.about-quote h1{
+    font-size: clamp(1.25rem, 1.8vw, 2rem);
+}
+
+.quick-summary,
+.about-content h2{
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
 
 /* simply the divider between the two "body" parts */
 .divider{
@@ -49,17 +65,14 @@
     /* goes from top to bottom, starts transparent, ends transparent. The rest is the in between colors */
     align-self: stretch;
 
-    margin-inline: 2rem; /* distance from other elements */
+    margin-inline: clamp(0.5rem, 1.5vw, 2rem); /* distance from other elements */
 
 }   
 
 /* placed at the very bottom to differentiate the sections */
 .about-container hr{
-    position: absolute;
-    bottom: 0; /* bottom left of section */
-    left: 0; 
-    width: 100%; 
-    margin: 0;   
+    width: 100%;
+    margin: auto 0 0; /* push to the bottom, but stay in the normal flow */
 }
 
 @media (max-width: 768px) {
@@ -69,7 +82,7 @@
 
     .quick-summary {
         margin-inline: 1.25rem;
-        margin-bottom: 2.5rem;
+        margin-bottom: 1.5rem;
     }
 
     .about-content {
@@ -86,7 +99,4 @@
         background: linear-gradient(to right, transparent, #0a1f3d 20%, #ffffff 50%, #0a1f3d 80%, transparent);
     }
 }
-
-
-
 
