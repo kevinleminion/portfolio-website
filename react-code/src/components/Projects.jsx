@@ -106,13 +106,15 @@ const Projects = () => {
                 {/* right box for the selected project's details */}
                 {activePopup == "seng-300" && (
                     <div className = "project-details">
-                        <h2>Introduction to Software Engineering Group Project</h2> {/*title*/}
-                        <h3>Java &middot; JavaFX &middot; Git </h3> {/*project tags*/}
+                        <h2>SENG 300 Group Project</h2> {/*title*/}
+                        <h3>Java &middot; JavaFX &middot; Git &middot; SQL &middot; Agile</h3> {/*project tags*/}
                         <div className = "project-grid"> {/*inner grid, contain description and photo*/}
-                            <p>Project information goes here.</p>
+                            <p>In a large Agile team, I helped build a multithreaded Java server with SQL database persistence. 
+                                I implemented symmetric payload encryption for client-server 
+                                communication and wrote JUnit tests to catch regressions across iterations.</p>
                             <img className = "proj-ss"/>
                         </div>
-                        <ul></ul> {/*underline, customize later*/}
+                        <hr></hr> {/*simple line, customize later if needed*/}
                         <GithubLink url = "https://github.com/kevinleminion/SENG-300-Project"/>
                     </div>
                 )}
@@ -120,35 +122,6 @@ const Projects = () => {
 
 
             {/*----------------------------- INDIVIDUAL POPUPS ---------------------------------------*/}
-            {activePopup === "seng-300" && (
-                <div ref = {popupRefs["seng-300"]}>  
-                    <div className = "pop-container">
-                        <span className = "individual-header">SENG300 Course Project</span>
-
-                        
-
-                        <div className = "project-screenshot">
-                            <img></img>
-                        </div>
-
-                        <div className = "project-descriptor">
-                            <p className = "quick-rundown">
-                                This is a project I contributed to for my second year course 'Introduction to Software Engineering'.
-                                Multiplayer game platform supporting live matchmaking and gameplay, while also storing user data on a SQL database.
-                            </p>
-                            <ul className = "main-skills">
-                                <h1>Main Skills:</h1>
-                                <li>Java & JUnit Testing</li>
-                                <li>Symmetric Payload Encryption</li>
-                                <li>SQL Database Persistence</li>
-                                <li>Multithreaded Server Architecture</li>
-                                <li>Large-Scale Agile Collaboration</li>
-                            </ul>
-                            <GithubLink url = "https://github.com/kevinleminion/SENG-300-Project"/>
-                        </div>
-                    </div>
-                </div>
-            )}
             
             {activePopup === "portfolio-site" && (
                 <dialog ref = {popupRefs["portfolio-site"]} className = "portfolio-site">

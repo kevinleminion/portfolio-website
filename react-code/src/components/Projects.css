@@ -81,9 +81,9 @@
 .project-details{
     min-height: 400px; /* allow room for the project content */
     padding: 1.5rem;
-    background: transparent;
-    border: none;
     font-family: 'Nuber Next', sans-serif;
+    border: 1px solid gray;
+    border-radius: 2rem;
 }
 
 .main-skills{
@@ -127,11 +127,14 @@
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
     align-items: start;
+    margin-block: 2.5rem;
+    font-size: 1.3rem;
 }
 
 /* settings for the project screenshot, basically make sure that it fits the container */
 .proj-ss{
-    
+    width: auto;
+    height: auto;
 }   
 
 /*----------------------------- BUTTON STUFF ---------------------------------- */
